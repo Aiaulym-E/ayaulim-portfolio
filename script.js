@@ -3,10 +3,14 @@
   const STORAGE_KEY = 'site-lang';
   const DEFAULT_LANG = 'kz';
   const localeCache = {};
-  const state = { lang: readLanguage(), locale: null, english: null, activeProject: null };
+  const state = { lang: readLanguage(), locale: null, english: null, activeProject: null, sound: false, lastFocus: null };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function readLanguage() {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get('lang');
+      if (LANGS.includes(fromUrl)) return fromUrl;
+    } catch (_) {}
     try {
       const value = window.localStorage.getItem(STORAGE_KEY);
       return LANGS.includes(value) ? value : DEFAULT_LANG;
@@ -67,7 +71,29 @@
     if (description) description.content = text('meta.description');
     document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = text(element.dataset.i18n); });
     document.querySelectorAll('[data-i18n-aria]').forEach((element) => { element.setAttribute('aria-label', text(element.dataset.i18nAria)); });
-    document.querySelectorAll('[data-lang]').forEach((button) => button.classList.toggle('is-active', button.dataset.lang === state.lang));
+    document.querySelectorAll('[data-lang]').forEach((button) => { button.classList.toggle('is-active', button.dataset.lang === state.lang); button.setAttribute('aria-pressed', String(button.dataset.lang === state.lang)); });
+    updateSoundButton();
+  }
+
+  function updateSoundButton() {
+    const button = document.getElementById('sound-toggle');
+    if (!button) return;
+    button.textContent = text(state.sound ? 'ui.soundOn' : 'ui.soundOff');
+    button.setAttribute('aria-pressed', String(state.sound));
+  }
+
+  function initPaint() {
+    const canvas = document.getElementById('paint-canvas');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    let drawing = false, last = null, hue = 180;
+    function size() { const r = window.devicePixelRatio || 1; canvas.width = Math.floor(canvas.clientWidth * r); canvas.height = Math.floor(220 * r); ctx.setTransform(r, 0, 0, r, 0, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; }
+    function pos(e) { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pos(e); hue = (hue + 2) % 360; ctx.strokeStyle = `hsl(${hue} 100% 65%)`; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 12; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+    ['pointerup', 'pointercancel'].forEach((n) => canvas.addEventListener(n, () => { drawing = false; }));
+    document.getElementById('paint-clear').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+    size(); let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(size, 200); });
   }
 
   function renderEducation() {
@@ -139,6 +165,7 @@
       state.lang = lang;
       try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
       render();
+      try { const u = new URL(window.location.href); u.searchParams.set('lang', lang); window.history.replaceState(null, '', u); } catch (_) {}
       playClickSound();
     } catch (_) {
       state.locale = state.english;
@@ -147,6 +174,7 @@
   }
 
   function playClickSound() {
+    if (!state.sound) return;
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
     const context = new AudioContextClass();
@@ -171,6 +199,7 @@
 
   function openProject(project) {
     state.activeProject = project;
+    state.lastFocus = document.activeElement;
     document.getElementById('modal-icon').innerHTML = icon(project === 'tickets' ? 'ticket' : 'quiz');
     document.getElementById('modal-type').textContent = text(`projects.items.${project}.type`);
     document.getElementById('modal-title').textContent = text(`projects.items.${project}.title`);
@@ -178,6 +207,7 @@
     document.getElementById('modal-tags').innerHTML = data(`projects.items.${project}.tags`).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('');
     document.getElementById('modal-email').href = `mailto:${text('contact.email')}?subject=${encodeURIComponent(text(`projects.items.${project}.title`))}`;
     document.getElementById('project-modal').hidden = false;
+    document.getElementById('modal-close').focus();
     document.body.style.overflow = 'hidden';
     playClickSound();
   }
@@ -186,6 +216,7 @@
     document.getElementById('project-modal').hidden = true;
     document.body.style.overflow = '';
     state.activeProject = null;
+    if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
   }
 
   function bindInteractions() {
@@ -194,7 +225,13 @@
     document.querySelector('.menu-toggle').addEventListener('click', () => { const nav = document.querySelector('.hud-links'); const open = nav.classList.toggle('is-open'); document.querySelector('.menu-toggle').setAttribute('aria-expanded', String(open)); playClickSound(); });
     document.getElementById('modal-close').addEventListener('click', closeProject);
     document.getElementById('project-modal').addEventListener('click', (event) => { if (event.target.id === 'project-modal') closeProject(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeProject(); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeProject();
+      const modal = document.getElementById('project-modal');
+      if (event.key === 'Tab' && !modal.hidden) { const f = modal.querySelectorAll('a[href],button'); const first = f[0], last = f[f.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } }
+    });
+    document.getElementById('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; updateSoundButton(); playClickSound(); });
+    initPaint();
     document.getElementById('copy-email').addEventListener('click', async () => { const email = text('contact.email'); try { await navigator.clipboard.writeText(email); } catch (_) { const input = document.createElement('textarea'); input.value = email; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove(); } document.getElementById('copy-status').textContent = text('ui.emailCopied'); document.getElementById('copy-email').querySelector('span').textContent = text('ui.copied'); playClickSound(); window.setTimeout(() => { document.getElementById('copy-status').textContent = text('ui.contactHint'); document.getElementById('copy-email').querySelector('span').textContent = text('ui.copyEmail'); }, 1800); });
     const cursor = document.querySelector('.cursor-glow');
     if (cursor && !window.matchMedia('(pointer: coarse)').matches && !reducedMotion) window.addEventListener('pointermove', (event) => { cursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`; }, { passive: true });
@@ -204,11 +241,12 @@
 
   async function start() {
     try {
-      [state.english, state.locale] = await Promise.all([loadLocale('en'), loadLocale(state.lang)]);
+      state.english = await loadLocale('en');
+      try { state.locale = state.lang === 'en' ? state.english : await loadLocale(state.lang); } catch (_) { state.lang = 'en'; state.locale = state.english; }
       render();
       bindInteractions();
     } catch (_) {
-      document.body.innerHTML = '<main style="padding:2rem;color:white;background:#0b0f19;min-height:100vh">Unable to load the portfolio files.</main>';
+      document.body.innerHTML = '<main style="padding:2rem;color:white;background:#0b0f19;min-height:100vh">Unable to load the portfolio files. Please reload the page.</main>';
     }
   }
 

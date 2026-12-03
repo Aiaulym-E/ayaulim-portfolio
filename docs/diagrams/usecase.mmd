@@ -1,0 +1,23 @@
+flowchart LR
+  V(["Visitor<br/>teacher, recruiter, classmate"])
+  O(["Owner Ayaulim"])
+  subgraph S["Personal Portfolio (static site on InfinityFree)"]
+    U1("View hero and identity")
+    U2("Switch language KZ/RU/EN/ZH")
+    U3("Read About / Education")
+    U4("View Achievements")
+    U5("Open project details dialog")
+    U6("Read Interests and try paint canvas")
+    U7("Read Future Plans")
+    U8("Copy or send public email")
+    U9("Toggle sound on/off")
+    I1("Load locale JSON")
+    I2("Remember language in localStorage and ?lang=")
+    M1("Edit locales/*.json")
+    M2("Upload files to htdocs")
+  end
+  V --- U1 & U2 & U3 & U4 & U5 & U6 & U7 & U8 & U9
+  U2 -. include .-> I1
+  U2 -. include .-> I2
+  U1 -. include .-> I1
+  M1 & M2 --- O

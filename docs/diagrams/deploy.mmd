@@ -1,0 +1,5 @@
+flowchart LR
+  Dev["Laptop: Bolt.new export + edits"] -->|git push| GH[("GitHub repo Aiaulym-E/ayaulim-portfolio")]
+  Dev -->|zip upload via File Manager or FTP| IF["InfinityFree hosting /htdocs"]
+  IF --> SD["Free subdomain, HTTPS"]
+  U(["Visitor browser"]) -->|HTTPS GET| SD

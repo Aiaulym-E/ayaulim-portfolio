@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Language buttons
+  participant S as script.js
+  participant C as localeCache
+  participant H as InfinityFree server
+  participant D as DOM
+  participant L as localStorage / URL
+  V->>B: click "ZH"
+  B->>S: switchLanguage("zh")
+  alt locale not cached
+    S->>H: GET locales/zh.json
+    H-->>S: JSON text
+    S->>C: store zh
+  else cached
+    S->>C: read zh
+  end
+  S->>S: state.lang = "zh"
+  S->>L: save site-lang, set ?lang=zh
+  S->>D: set html lang, title, meta, data-i18n text
+  S->>D: render education, achievements, projects, interests, plans
+  S-->>V: page in Chinese, button aria-pressed=true
+  opt fetch fails
+    S->>D: fall back to English locale
+  end

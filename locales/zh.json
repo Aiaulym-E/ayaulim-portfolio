@@ -30,9 +30,25 @@
     "profile": "01 / 档案",
     "contactSystem": "系统://联系",
     "footerMark": "阿亚乌林 / 个人作品集",
-    "rights": "本网站为课程作业而设计与开发。"
+    "rights": "本网站为课程作业而设计与开发。",
+    "privacyTitle": "隐私",
+    "privacyText": "仅公开电子邮箱。不公布电话、家庭住址、学号、成绩和证件。不使用 Cookie 或跟踪；浏览器中只保存所选语言。",
+    "soundOn": "声音：开",
+    "soundOff": "声音：关",
+    "paintTitle": "用光作画",
+    "paintHint": "用鼠标或手指绘画——向我的绘画爱好致意。",
+    "paintClear": "清除",
+    "paintLabel": "装饰性绘画画布"
   },
-  "nav": { "about": "关于我", "education": "教育经历", "achievements": "获奖与经历", "projects": "项目", "interests": "兴趣爱好", "plans": "未来规划", "contact": "联系方式" },
+  "nav": {
+    "about": "关于我",
+    "education": "教育经历",
+    "achievements": "获奖与经历",
+    "projects": "项目",
+    "interests": "兴趣爱好",
+    "plans": "未来规划",
+    "contact": "联系方式"
+  },
   "hero": {
     "eyebrow": "玩家档案 / 信息系统",
     "subtitle": "信息系统专业学生",
@@ -47,16 +63,38 @@
     "lead": "用多种语言观察世界，也用系统思维解决问题。",
     "body1": "我是阿亚乌林（Аяулым Ержанқызы），目前在阿拉木图的 KBTU 攻读信息系统专业，大学三年级。我的求学经历比较特别：小学和初中在中国完成，之后进入第173中学学习。",
     "body2": "在不同语言和教育体系之间成长，让我学会了快速适应，也学会了从多个角度看问题。我会说哈萨克语、俄语、英语和中文，喜欢用这四种语言连接不同的人和想法。",
-    "stats": { "major": "专业", "majorValue": "信息系统", "languages": "语言", "languagesValue": "哈 / 俄 / 英 / 中", "base": "城市", "baseValue": "阿拉木图" }
+    "stats": {
+      "major": "专业",
+      "majorValue": "信息系统",
+      "languages": "语言",
+      "languagesValue": "哈 / 俄 / 英 / 中",
+      "base": "城市",
+      "baseValue": "阿拉木图"
+    }
   },
   "education": {
     "title": "教育任务线",
     "stage": "02",
     "lead": "记录塑造我成长路径的地方。",
     "items": [
-      { "status": "current", "title": "KBTU — 哈萨克英国技术大学", "detail": "信息系统专业 · 大学三年级", "place": "阿拉木图" },
-      { "status": "previous", "title": "第173中学", "detail": "高中阶段", "place": "" },
-      { "status": "earlier", "title": "在中国完成小学和初中", "detail": "", "place": "中国" }
+      {
+        "status": "current",
+        "title": "KBTU — 哈萨克英国技术大学",
+        "detail": "信息系统专业 · 大学三年级",
+        "place": "阿拉木图"
+      },
+      {
+        "status": "previous",
+        "title": "第173中学",
+        "detail": "高中阶段",
+        "place": ""
+      },
+      {
+        "status": "earlier",
+        "title": "在中国完成小学和初中",
+        "detail": "",
+        "place": "中国"
+      }
     ],
     "note": "多语言成长背景：哈萨克语、俄语、英语、中文。"
   },
@@ -64,19 +102,71 @@
     "title": "成就仓库",
     "stage": "03",
     "lead": "2018 至 2024 年解锁的里程碑。",
-    "labels": { "1st": "一等奖", "2nd": "二等奖", "3rd": "三等奖", "volunteer": "志愿者", "participant": "参与者" },
-    "events": { "regionalPhysics": "州级物理奥林匹克竞赛", "regionalMath": "州级数学奥林匹克竞赛", "districtPhysics": "区级物理奥林匹克竞赛", "marathon": "阿拉木图马拉松", "dance": "舞蹈比赛" },
+    "labels": {
+      "1st": "一等奖",
+      "2nd": "二等奖",
+      "3rd": "三等奖",
+      "volunteer": "志愿者",
+      "participant": "参与者"
+    },
+    "events": {
+      "regionalPhysics": "州级物理奥林匹克竞赛",
+      "regionalMath": "州级数学奥林匹克竞赛",
+      "districtPhysics": "区级物理奥林匹克竞赛",
+      "marathon": "马拉松",
+      "dance": "舞蹈比赛"
+    },
     "items": [
-      { "place": "2nd", "event": "regionalPhysics", "year": 2021 },
-      { "place": "3rd", "event": "regionalPhysics", "year": 2020 },
-      { "place": "3rd", "event": "regionalPhysics", "year": 2022 },
-      { "place": "2nd", "event": "regionalMath", "year": 2021 },
-      { "place": "1st", "event": "districtPhysics", "year": 2020 },
-      { "place": "1st", "event": "districtPhysics", "year": 2021 },
-      { "place": "1st", "event": "districtPhysics", "year": 2022 },
-      { "place": "1st", "event": "districtPhysics", "year": 2023 },
-      { "place": "volunteer", "event": "marathon", "year": 2024 },
-      { "place": "participant", "event": "dance", "year": 2018 }
+      {
+        "place": "2nd",
+        "event": "regionalPhysics",
+        "year": 2021
+      },
+      {
+        "place": "3rd",
+        "event": "regionalPhysics",
+        "year": 2020
+      },
+      {
+        "place": "3rd",
+        "event": "regionalPhysics",
+        "year": 2022
+      },
+      {
+        "place": "2nd",
+        "event": "regionalMath",
+        "year": 2021
+      },
+      {
+        "place": "1st",
+        "event": "districtPhysics",
+        "year": 2020
+      },
+      {
+        "place": "1st",
+        "event": "districtPhysics",
+        "year": 2021
+      },
+      {
+        "place": "1st",
+        "event": "districtPhysics",
+        "year": 2022
+      },
+      {
+        "place": "1st",
+        "event": "districtPhysics",
+        "year": 2023
+      },
+      {
+        "place": "volunteer",
+        "event": "marathon",
+        "year": 2024
+      },
+      {
+        "place": "participant",
+        "event": "dance",
+        "year": 2018
+      }
     ]
   },
   "projects": {
@@ -84,23 +174,70 @@
     "stage": "04",
     "lead": "围绕人、数据和实用系统展开的个人创作。",
     "items": {
-      "tickets": { "title": "票务销售网站", "type": "个人项目", "short": "一个用于浏览和购买门票的网站体验。", "description": "从零完成的个人票务销售网站，让用户可以清晰地从发现内容走到购买。", "tags": ["网站", "前端", "产品"] },
-      "quiz": { "title": "学习与测验网站", "type": "个人项目", "short": "一个用于练习和复习知识的学习工具。", "description": "一个让练习变得专注、简单并且有成就感的学习与测验网站。", "tags": ["网站", "教育", "练习"] }
+      "tickets": {
+        "title": "票务销售网站",
+        "type": "个人项目",
+        "short": "一个用于浏览和购买门票的网站体验。",
+        "description": "从零完成的个人票务销售网站，让用户可以清晰地从发现内容走到购买。",
+        "tags": [
+          "网站",
+          "前端",
+          "产品"
+        ]
+      },
+      "quiz": {
+        "title": "学习与测验网站",
+        "type": "个人项目",
+        "short": "一个用于练习和复习知识的学习工具。",
+        "description": "一个让练习变得专注、简单并且有成就感的学习与测验网站。",
+        "tags": [
+          "网站",
+          "教育",
+          "练习"
+        ]
+      }
     }
   },
   "interests": {
     "title": "支线任务",
     "stage": "05",
     "lead": "让能量条持续充满的活动。",
-    "items": { "books": "阅读", "films": "看电影", "painting": "绘画", "yoga": "瑜伽与拉伸", "climbing": "攀岩", "swimming": "游泳" }
+    "items": {
+      "books": "阅读",
+      "films": "看电影",
+      "painting": "绘画",
+      "yoga": "瑜伽与拉伸",
+      "climbing": "攀岩",
+      "swimming": "游泳"
+    }
   },
   "plans": {
     "title": "技能树",
     "stage": "06",
     "lead": "一步一步，解锁下一项能力。",
-    "short": { "label": "短期目标", "title": "搭建技能工具箱", "items": ["夯实 SQL、Python、Excel 和 Power BI 方面的技术能力", "完成一项入门级认证，例如 Google 数据分析证书或网络安全基础课程", "制作一个作品集项目，例如社团经费记录工具或小型数据看板"] },
-    "medium": { "label": "中期目标", "title": "进入行业", "items": ["获得业务分析师、数据分析师、IT 支持助理或系统分析师方向的实习机会"] },
-    "long": { "label": "长期目标", "title": "设计更好的系统", "items": ["成长为信息系统分析师或顾问，帮助组织设计高效、安全且真正实用的系统"] }
+    "short": {
+      "label": "短期目标",
+      "title": "搭建技能工具箱",
+      "items": [
+        "夯实 SQL、Python、Excel 和 Power BI 方面的技术能力",
+        "完成一项入门级认证，例如 Google 数据分析证书或网络安全基础课程",
+        "制作一个作品集项目，例如社团经费记录工具或小型数据看板"
+      ]
+    },
+    "medium": {
+      "label": "中期目标",
+      "title": "进入行业",
+      "items": [
+        "获得业务分析师、数据分析师、IT 支持助理或系统分析师方向的实习机会"
+      ]
+    },
+    "long": {
+      "label": "长期目标",
+      "title": "设计更好的系统",
+      "items": [
+        "成长为信息系统分析师或顾问，帮助组织设计高效、安全且真正实用的系统"
+      ]
+    }
   },
   "contact": {
     "title": "开放频道",

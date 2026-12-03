@@ -6,9 +6,14 @@
     <meta name="theme-color" content="#0B0F19" />
     <meta name="description" content="Аяулым Ержанқызы — Information Systems student at KBTU in Almaty." />
     <title>Аяулым Ержанқызы — Information Systems Student</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ayaulim Erzhankyzy — Personal Portfolio" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='900' text-anchor='middle' fill='%2300f0ff' font-family='Arial'%3EAE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <noscript><p style="padding:24px;color:#fff;background:#0b0f19">Please enable JavaScript to view this portfolio. / JavaScript қосыңыз. / Включите JavaScript. / 请启用 JavaScript。</p></noscript>
     <div class="site-shell">
       <div class="starfield" aria-hidden="true"></div>
       <div class="grid-overlay" aria-hidden="true"></div>
@@ -21,7 +26,7 @@
             <span class="brand-mark">AE</span>
             <span class="brand-copy"><strong data-i18n="ui.footerMark"></strong><small data-i18n="ui.system"></small></span>
           </a>
-          <span class="online-dot" data-i18n-aria="ui.online"></span>
+          <span class="online-dot" role="img" data-i18n-aria="ui.online"></span>
         </div>
         <nav class="hud-links" aria-label="Sections" data-i18n-aria="ui.menu">
           <button type="button" data-scroll="about"><span class="nav-index">01</span><span data-i18n="nav.about"></span></button>
@@ -33,6 +38,7 @@
           <button type="button" data-scroll="contact"><span class="nav-index">07</span><span data-i18n="nav.contact"></span></button>
         </nav>
         <div class="hud-controls">
+          <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false"></button>
           <div class="language-console" role="group" data-i18n-aria="ui.selectLanguage">
             <button type="button" data-lang="kz" lang="kk">KZ</button>
             <button type="button" data-lang="ru" lang="ru">RU</button>
@@ -87,6 +93,7 @@
         <section id="interests" class="stage-shell content-wrap section-stage">
           <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="interests.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="interests.stage"></span></div><h2 data-i18n="interests.title"></h2><p data-i18n="interests.lead"></p></div>
           <div class="interest-grid" id="interest-grid"></div>
+          <div class="paint-card glass-card reveal"><div class="paint-head"><div><span class="quest-status" data-i18n="ui.paintTitle"></span><p class="paint-hint" data-i18n="ui.paintHint"></p></div><button type="button" class="game-button" id="paint-clear"><span data-i18n="ui.paintClear"></span></button></div><canvas id="paint-canvas" height="220" role="img" data-i18n-aria="ui.paintLabel"></canvas></div>
         </section>
 
         <section id="plans" class="stage-shell content-wrap section-stage">
@@ -104,6 +111,7 @@
         </section>
       </main>
 
+      <aside class="privacy-note content-wrap" aria-labelledby="privacy-title"><strong id="privacy-title" data-i18n="ui.privacyTitle"></strong><p data-i18n="ui.privacyText"></p></aside>
       <footer class="site-footer content-wrap"><span data-i18n="ui.footerMark"></span><span data-i18n="ui.rights"></span><span data-i18n="ui.location"></span></footer>
     </div>
 

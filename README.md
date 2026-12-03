@@ -42,3 +42,15 @@ The active language is saved in the browser's `localStorage` under `site-lang`. 
 ## Important
 
 The locale files are loaded by the browser from the `locales` folder. Keep that folder in the same location as `index.html` when uploading. The site does not store personal data or use tracking cookies.
+
+## Changes in version 2 (review and improvement)
+
+- Removed an unverified claim: "Almaty Marathon" is now "Marathon" in all four languages.
+- Added a privacy statement (4 languages) and a favicon.
+- Sound is now opt-in (off by default) with a visible toggle.
+- Language can be opened directly with `?lang=kz|ru|en|zh`; if a locale file fails to load, the site falls back to English.
+- Dialog now moves focus inside, traps Tab, and returns focus on close.
+- Raised the contrast of dim text and enlarged tiny labels; fixed an ARIA error found by axe.
+- Fixed the hero layout (name was stuck to the left edge on wide screens).
+- New "Paint with light" canvas in Interests, inspired by the painting hobby.
+- Added `AGENTS.md` and `docs/diagrams/` (Mermaid sources + PNG).

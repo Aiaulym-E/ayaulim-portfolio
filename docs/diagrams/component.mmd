@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph Browser
+    HTML["index.html<br/>semantic landmarks, data-i18n hooks"]
+    CSS["styles.css<br/>glassmorphism, responsive, reduced-motion"]
+    subgraph JS["script.js (IIFE modules)"]
+      LANG["Language manager<br/>readLanguage, loadLocale, switchLanguage"]
+      REND["Renderers<br/>education, achievements, projects, interests, plans, contact"]
+      UI["Interactions<br/>nav, modal + focus trap, copy email, sound toggle, paint canvas"]
+    end
+    LS[("localStorage site-lang<br/>URL ?lang=")]
+  end
+  subgraph Server["InfinityFree htdocs (HTTPS)"]
+    KZ["locales/kz.json"]
+    RU["locales/ru.json"]
+    EN["locales/en.json fallback"]
+    ZH["locales/zh.json"]
+  end
+  HTML --> CSS
+  HTML --> JS
+  LANG -->|fetch| KZ & RU & EN & ZH
+  LANG <--> LS
+  LANG --> REND
+  REND -->|updates DOM| HTML
+  UI -->|events| HTML
