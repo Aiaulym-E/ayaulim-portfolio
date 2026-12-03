@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "name": "Ayaulim Erzhankyzy",
+    "title": "Ayaulim Erzhankyzy — Information Systems Student",
+    "description": "Interactive personal portfolio of Ayaulim Erzhankyzy, Information Systems student at KBTU in Almaty."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "system": "PORTFOLIO SYSTEM",
+    "online": "ONLINE",
+    "menu": "Menu",
+    "enter": "ENTER THE PORTFOLIO",
+    "scroll": "SCROLL TO EXPLORE",
+    "stage": "STAGE",
+    "level": "LEVEL",
+    "available": "AVAILABLE",
+    "current": "CURRENT",
+    "previous": "PREVIOUS",
+    "earlier": "EARLIER",
+    "close": "Close",
+    "openProject": "Open project details",
+    "copyEmail": "COPY EMAIL",
+    "copied": "COPIED",
+    "emailCopied": "Email copied to clipboard",
+    "selectLanguage": "Select language",
+    "identity": "Information Systems Student",
+    "location": "ALMATY, KAZAKHSTAN",
+    "year": "YEAR 03",
+    "contactHint": "Open communication channel",
+    "profile": "01 / PROFILE",
+    "contactSystem": "SYS://CONTACT",
+    "footerMark": "AYAULIM / PERSONAL PORTFOLIO",
+    "rights": "Built as a student assignment."
+  },
+  "nav": {
+    "about": "About",
+    "education": "Education",
+    "achievements": "Achievements",
+    "projects": "Projects",
+    "interests": "Interests",
+    "plans": "Future Plans",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "PLAYER PROFILE / INFORMATION SYSTEMS",
+    "subtitle": "Information Systems Student",
+    "university": "KBTU — Kazakh-British Technical University",
+    "city": "Almaty",
+    "tagline": "Multilingual mind. Systems in motion.",
+    "hint": "Your next chapter starts here"
+  },
+  "about": {
+    "title": "About Me",
+    "stage": "01",
+    "lead": "A curious systems thinker with a multilingual way of seeing the world.",
+    "body1": "I am Ayaulim Erzhankyzy, a 3rd-year Information Systems student at KBTU in Almaty. My schooling took an unusual path: I completed primary and middle school in China, then studied at Lyceum #173 before entering university.",
+    "body2": "Moving between languages and school systems taught me to adapt quickly and see problems from more than one angle. I speak Kazakh, Russian, English and Chinese, and I enjoy connecting people and ideas across all four.",
+    "stats": {
+      "major": "Major",
+      "majorValue": "Information Systems",
+      "languages": "Languages",
+      "languagesValue": "KZ / RU / EN / ZH",
+      "base": "Base",
+      "baseValue": "Almaty"
+    }
+  },
+  "education": {
+    "title": "Education Quest",
+    "stage": "02",
+    "lead": "A map of the places that shaped my path.",
+    "items": [
+      { "status": "current", "title": "KBTU — Kazakh-British Technical University", "detail": "Information Systems · 3rd year", "place": "Almaty" },
+      { "status": "previous", "title": "Lyceum #173", "detail": "High school", "place": "" },
+      { "status": "earlier", "title": "Primary and middle school in China", "detail": "", "place": "China" }
+    ],
+    "note": "Multilingual background: Kazakh, Russian, English, Chinese."
+  },
+  "achievements": {
+    "title": "Achievement Vault",
+    "stage": "03",
+    "lead": "Unlocked milestones from 2018 to 2024.",
+    "labels": { "1st": "1ST PLACE", "2nd": "2ND PLACE", "3rd": "3RD PLACE", "volunteer": "VOLUNTEER", "participant": "PARTICIPANT" },
+    "events": { "regionalPhysics": "Regional Physics Olympiad", "regionalMath": "Regional Mathematics Olympiad", "districtPhysics": "District Physics Olympiad", "marathon": "Almaty Marathon", "dance": "Dance competition" },
+    "items": [
+      { "place": "2nd", "event": "regionalPhysics", "year": 2021 },
+      { "place": "3rd", "event": "regionalPhysics", "year": 2020 },
+      { "place": "3rd", "event": "regionalPhysics", "year": 2022 },
+      { "place": "2nd", "event": "regionalMath", "year": 2021 },
+      { "place": "1st", "event": "districtPhysics", "year": 2020 },
+      { "place": "1st", "event": "districtPhysics", "year": 2021 },
+      { "place": "1st", "event": "districtPhysics", "year": 2022 },
+      { "place": "1st", "event": "districtPhysics", "year": 2023 },
+      { "place": "volunteer", "event": "marathon", "year": 2024 },
+      { "place": "participant", "event": "dance", "year": 2018 }
+    ]
+  },
+  "projects": {
+    "title": "Project Loadout",
+    "stage": "04",
+    "lead": "Playable ideas built around people, data and useful systems.",
+    "items": {
+      "tickets": { "title": "Ticket Website", "type": "PERSONAL PROJECT", "short": "A web experience for browsing and selling tickets.", "description": "A personal ticket-sales website built end-to-end, focused on a clear route from discovery to purchase.", "tags": ["WEB", "FRONT-END", "PRODUCT"] },
+      "quiz": { "title": "Study / Quiz Website", "type": "PERSONAL PROJECT", "short": "A study helper for practicing and reviewing material.", "description": "A personal study and quiz website designed to make practice feel focused, simple and rewarding.", "tags": ["WEB", "EDUCATION", "PRACTICE"] }
+    }
+  },
+  "interests": {
+    "title": "Side Quests",
+    "stage": "05",
+    "lead": "The activities that keep the energy bar full.",
+    "items": { "books": "Reading books", "films": "Watching films", "painting": "Painting", "yoga": "Yoga and stretching", "climbing": "Climbing", "swimming": "Swimming" }
+  },
+  "plans": {
+    "title": "Skill Tree",
+    "stage": "06",
+    "lead": "A forward path, unlocked one node at a time.",
+    "short": { "label": "SHORT TERM", "title": "Build the toolkit", "items": ["Strengthen technical skills in SQL, Python, Excel, and Power BI", "Complete a beginner certification such as Google Data Analytics or a cybersecurity fundamentals course", "Build a portfolio project such as a student club expense tracker or a small dashboard"] },
+    "medium": { "label": "MEDIUM TERM", "title": "Enter the field", "items": ["Gain an internship as a business analyst, data analyst, IT support assistant, or systems analyst"] },
+    "long": { "label": "LONG TERM", "title": "Design better systems", "items": ["Become an Information Systems analyst or consultant who helps organizations design efficient, secure, and useful systems"] }
+  },
+  "contact": {
+    "title": "Open Channel",
+    "stage": "07",
+    "lead": "Have a question, idea, or a quest to share?",
+    "label": "PUBLIC COMMUNICATION CHANNEL",
+    "email": "aiaulymerzhan550@gmail.com",
+    "send": "SEND A MESSAGE",
+    "availability": "CHANNEL STATUS: OPEN"
+  }
+}

@@ -1,0 +1,44 @@
+# Ayaulim Erzhankyzy — InfinityFree Static Portfolio
+
+This folder contains a pure static HTML, CSS, and JavaScript portfolio. It does not require React, Node.js, a build command, a database, or server-side configuration.
+
+## Upload to InfinityFree
+
+1. Open `ayaulim-infinityfree.zip`.
+2. Upload the ZIP contents into InfinityFree's `/htdocs` directory.
+3. Make sure `index.html` is directly inside `/htdocs`, not inside an extra nested folder.
+4. Keep the `locales` folder beside `index.html`.
+5. Open the domain after the upload finishes.
+
+The final upload structure is:
+
+```text
+/htdocs
+  index.html
+  styles.css
+  script.js
+  locales/
+    kz.json
+    ru.json
+    en.json
+    zh.json
+```
+
+## Local files
+
+- `index.html` — semantic page structure
+- `styles.css` — deep-space glassmorphism design, responsive layout, neon states, reduced-motion styles
+- `script.js` — translations, language persistence, navigation, project modal, cursor, click sound, and copy-email interaction
+- `locales/kz.json` — Kazakh content
+- `locales/ru.json` — Russian content
+- `locales/en.json` — English content
+- `locales/zh.json` — Chinese content
+- `ayaulim-infinityfree.zip` — ready-to-upload static package
+
+## Language persistence
+
+The active language is saved in the browser's `localStorage` under `site-lang`. When the visitor returns, the site restores the saved language. Kazakh is used when no valid language has been saved.
+
+## Important
+
+The locale files are loaded by the browser from the `locales` folder. Keep that folder in the same location as `index.html` when uploading. The site does not store personal data or use tracking cookies.

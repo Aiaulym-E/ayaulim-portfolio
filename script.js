@@ -1,0 +1,216 @@
+(() => {
+  const LANGS = ['kz', 'ru', 'en', 'zh'];
+  const STORAGE_KEY = 'site-lang';
+  const DEFAULT_LANG = 'kz';
+  const localeCache = {};
+  const state = { lang: readLanguage(), locale: null, english: null, activeProject: null };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function readLanguage() {
+    try {
+      const value = window.localStorage.getItem(STORAGE_KEY);
+      return LANGS.includes(value) ? value : DEFAULT_LANG;
+    } catch (_) {
+      return DEFAULT_LANG;
+    }
+  }
+
+  async function loadLocale(lang) {
+    if (localeCache[lang]) return localeCache[lang];
+    const response = await fetch(`locales/${lang}.json`, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`Unable to load ${lang}`);
+    localeCache[lang] = await response.json();
+    return localeCache[lang];
+  }
+
+  function get(object, path) {
+    return path.split('.').reduce((value, key) => value == null ? undefined : value[key], object);
+  }
+
+  function text(path, ...args) {
+    let value = get(state.locale, path);
+    if (value === undefined) value = get(state.english, path);
+    for (const arg of args) value = value == null ? undefined : value[arg];
+    return typeof value === 'string' ? value : '';
+  }
+
+  function data(path) {
+    const value = get(state.locale, path);
+    return value === undefined ? get(state.english, path) : value;
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+  }
+
+  function icon(type) {
+    const paths = {
+      medal: '<circle cx="12" cy="14.5" r="4.5"/><path d="m12 12.7.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3.9-1.8Z" stroke-width="1.4"/><path d="M8.5 3.5h7L14 9h-4L8.5 3.5Z"/>',
+      heart: '<path d="M12 8.8S9.4 7.2 9.4 5.5c0-1 .8-1.7 1.7-1.7.6 0 1 .3 1 .3s.4-.3 1-.3c.9 0 1.7.7 1.7 1.7 0 1.7-2.8 3.3-2.8 3.3Z"/><path d="M4 14.5h3.5c1.4 0 2.5 1.1 2.5 2.5h4.5a1.5 1.5 0 0 1 0 3H9"/><path d="M14.5 17h3a2.5 2.5 0 0 0 2.5-2.5"/>',
+      dance: '<circle cx="9" cy="4.5" r="1.8"/><path d="M9 6.5v6l-3 7M9 12.5l3.5-2.5L16 12l4-1.5M9 8.5c2 .5 4 .3 5.5-.7"/>',
+      ticket: '<path d="M3.5 9V7A1.5 1.5 0 0 1 5 5.5h14A1.5 1.5 0 0 1 20.5 7v2a2.5 2.5 0 0 0 0 6v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-2a2.5 2.5 0 0 0 0-6Z"/><path d="M14 5.5v13" stroke-dasharray="2 2.4"/>',
+      quiz: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.1"/>',
+      books: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/><path d="M8 8.5h1M15 8.5h1"/>',
+      films: '<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9h17M3.5 15h17M8 4.5v15M16 4.5v15"/>',
+      painting: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.8 0-1.3-1.2-1.7-1.2-2.7 0-.8.7-1.5 1.7-1.5H16a4.5 4.5 0 0 0 4.5-4.5C20.5 6 16.7 3.5 12 3.5Z"/><circle cx="8" cy="10" r="1.1"/><circle cx="12" cy="7.5" r="1.1"/><circle cx="16" cy="10" r="1.1"/>',
+      yoga: '<circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M5.5 10.5 12 12l6.5-1.5M12 12.5 7 19M12 12.5 17 19"/>',
+      climbing: '<path d="M5 20 10.5 7.5a2 2 0 0 1 3.6-.2L19 20M8 14h8"/><circle cx="15" cy="5" r="1.6"/>',
+      swimming: '<circle cx="16.5" cy="7" r="2.2"/><path d="M3 16c1.8-1.6 3.7-1.6 5.5 0 1.8 1.6 3.7 1.6 5.5 0 1.8-1.6 3.7-1.6 5.5 0M5 20c1.8-1.6 3.7-1.6 5.5 0 1.8 1.6 3.7 1.6 5.5 0 1.1-1 2.3-1.4 3.5-1"/>'
+    };
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[type] || paths.medal}</svg>`;
+  }
+
+  function setTranslations() {
+    document.documentElement.lang = ({ kz: 'kk', ru: 'ru', en: 'en', zh: 'zh' })[state.lang];
+    document.title = text('meta.title');
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = text('meta.description');
+    document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = text(element.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((element) => { element.setAttribute('aria-label', text(element.dataset.i18nAria)); });
+    document.querySelectorAll('[data-lang]').forEach((button) => button.classList.toggle('is-active', button.dataset.lang === state.lang));
+  }
+
+  function renderEducation() {
+    const list = document.getElementById('education-list');
+    const items = data('education.items') || [];
+    list.innerHTML = items.map((item, index) => `<li class="reveal is-visible"><span class="quest-node ${escapeHTML(item.status)}" aria-hidden="true"><span>${String(index + 1).padStart(2, '0')}</span></span><div class="quest-copy"><div class="quest-status">${escapeHTML(text(`ui.${item.status}`))}</div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.detail)}${item.place ? ` · ${escapeHTML(item.place)}` : ''}</p></div><span class="quest-xp">+${(index + 1) * 25} XP</span></li>`).join('');
+  }
+
+  function renderAchievements() {
+    const grid = document.getElementById('achievement-grid');
+    const items = data('achievements.items') || [];
+    const icons = { regionalPhysics: 'medal', regionalMath: 'medal', districtPhysics: 'medal', marathon: 'heart', dance: 'dance' };
+    const colors = { '1st': 'cyan', '2nd': 'pink', '3rd': 'violet', volunteer: 'green', participant: 'orange' };
+    grid.innerHTML = items.map((item, index) => `<article class="achievement-card glass-card ${colors[item.place] || 'cyan'} reveal is-visible" style="transition-delay:${(index % 4) * 45}ms"><div class="achievement-top">${icon(icons[item.event])}<span>${item.year}</span></div><strong>${escapeHTML(text('achievements.labels', item.place))}</strong><p>${escapeHTML(text('achievements.events', item.event))}</p><span class="achievement-seal" aria-hidden="true">✦</span></article>`).join('');
+  }
+
+  function renderProjects() {
+    const grid = document.getElementById('project-grid');
+    const projects = [{ key: 'tickets', icon: 'ticket', color: 'cyan' }, { key: 'quiz', icon: 'quiz', color: 'pink' }];
+    grid.innerHTML = projects.map((project, index) => `<button type="button" class="project-card glass-card ${project.color} reveal is-visible" data-project="${project.key}" aria-label="${escapeHTML(text('ui.openProject'))}"><span class="project-number">0${index + 1}</span>${icon(project.icon)}<span class="quest-status">${escapeHTML(text(`projects.items.${project.key}.type`))}</span><h3>${escapeHTML(text(`projects.items.${project.key}.title`))}</h3><p>${escapeHTML(text(`projects.items.${project.key}.short`))}</p><span class="open-arrow" aria-hidden="true">↗</span></button>`).join('');
+    grid.querySelectorAll('[data-project]').forEach((button) => button.addEventListener('click', () => openProject(button.dataset.project)));
+  }
+
+  function renderInterests() {
+    const grid = document.getElementById('interest-grid');
+    const keys = ['books', 'films', 'painting', 'yoga', 'climbing', 'swimming'];
+    grid.innerHTML = keys.map((key, index) => `<div class="interest-orb glass-card reveal is-visible" style="transition-delay:${index * 45}ms"><span class="orb-index">0${index + 1}</span>${icon(key)}<span>${escapeHTML(text(`interests.items.${key}`))}</span></div>`).join('');
+  }
+
+  function renderPlans() {
+    const tree = document.getElementById('skill-tree');
+    const keys = ['short', 'medium', 'long'];
+    const cards = keys.map((key) => {
+      const plan = data('plans.' + key);
+      return '<article class="skill-node node-' + key + ' glass-card reveal is-visible">' +
+        '<div class="skill-node-head"><span class="node-dot"></span><span>' + escapeHTML(plan.label) + '</span></div>' +
+        '<h3>' + escapeHTML(plan.title) + '</h3><ul>' +
+        plan.items.map((item) => '<li><span aria-hidden="true">+</span>' + escapeHTML(item) + '</li>').join('') +
+        '</ul></article>';
+    }).join('');
+    tree.innerHTML = '<div class="tree-path" aria-hidden="true"></div>' + cards;
+  }
+
+  function renderContact() {
+    const email = text('contact.email');
+    const emailLink = document.getElementById('email-link');
+    const sendLink = document.getElementById('send-email');
+    emailLink.textContent = email;
+    emailLink.href = `mailto:${email}`;
+    sendLink.href = `mailto:${email}`;
+  }
+
+  function render() {
+    setTranslations();
+    renderEducation();
+    renderAchievements();
+    renderProjects();
+    renderInterests();
+    renderPlans();
+    renderContact();
+    document.querySelector('.holo-name').classList.remove('language-change');
+    requestAnimationFrame(() => document.querySelector('.holo-name').classList.add('language-change'));
+  }
+
+  async function switchLanguage(lang) {
+    if (!LANGS.includes(lang) || lang === state.lang) return;
+    try {
+      state.locale = await loadLocale(lang);
+      state.lang = lang;
+      try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+      render();
+      playClickSound();
+    } catch (_) {
+      state.locale = state.english;
+      render();
+    }
+  }
+
+  function playClickSound() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    const context = new AudioContextClass();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(520, context.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(760, context.currentTime + .08);
+    gain.gain.setValueAtTime(.0001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.035, context.currentTime + .01);
+    gain.gain.exponentialRampToValueAtTime(.0001, context.currentTime + .11);
+    oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime + .12);
+    oscillator.addEventListener('ended', () => context.close());
+  }
+
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    document.querySelector('.hud-links')?.classList.remove('is-open');
+    document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+    playClickSound();
+  }
+
+  function openProject(project) {
+    state.activeProject = project;
+    document.getElementById('modal-icon').innerHTML = icon(project === 'tickets' ? 'ticket' : 'quiz');
+    document.getElementById('modal-type').textContent = text(`projects.items.${project}.type`);
+    document.getElementById('modal-title').textContent = text(`projects.items.${project}.title`);
+    document.getElementById('modal-description').textContent = text(`projects.items.${project}.description`);
+    document.getElementById('modal-tags').innerHTML = data(`projects.items.${project}.tags`).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('');
+    document.getElementById('modal-email').href = `mailto:${text('contact.email')}?subject=${encodeURIComponent(text(`projects.items.${project}.title`))}`;
+    document.getElementById('project-modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    playClickSound();
+  }
+
+  function closeProject() {
+    document.getElementById('project-modal').hidden = true;
+    document.body.style.overflow = '';
+    state.activeProject = null;
+  }
+
+  function bindInteractions() {
+    document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => switchLanguage(button.dataset.lang)));
+    document.querySelectorAll('[data-scroll]').forEach((button) => button.addEventListener('click', () => scrollToSection(button.dataset.scroll)));
+    document.querySelector('.menu-toggle').addEventListener('click', () => { const nav = document.querySelector('.hud-links'); const open = nav.classList.toggle('is-open'); document.querySelector('.menu-toggle').setAttribute('aria-expanded', String(open)); playClickSound(); });
+    document.getElementById('modal-close').addEventListener('click', closeProject);
+    document.getElementById('project-modal').addEventListener('click', (event) => { if (event.target.id === 'project-modal') closeProject(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeProject(); });
+    document.getElementById('copy-email').addEventListener('click', async () => { const email = text('contact.email'); try { await navigator.clipboard.writeText(email); } catch (_) { const input = document.createElement('textarea'); input.value = email; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove(); } document.getElementById('copy-status').textContent = text('ui.emailCopied'); document.getElementById('copy-email').querySelector('span').textContent = text('ui.copied'); playClickSound(); window.setTimeout(() => { document.getElementById('copy-status').textContent = text('ui.contactHint'); document.getElementById('copy-email').querySelector('span').textContent = text('ui.copyEmail'); }, 1800); });
+    const cursor = document.querySelector('.cursor-glow');
+    if (cursor && !window.matchMedia('(pointer: coarse)').matches && !reducedMotion) window.addEventListener('pointermove', (event) => { cursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`; }, { passive: true });
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); }), { threshold: .14 });
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  }
+
+  async function start() {
+    try {
+      [state.english, state.locale] = await Promise.all([loadLocale('en'), loadLocale(state.lang)]);
+      render();
+      bindInteractions();
+    } catch (_) {
+      document.body.innerHTML = '<main style="padding:2rem;color:white;background:#0b0f19;min-height:100vh">Unable to load the portfolio files.</main>';
+    }
+  }
+
+  start();
+})();
