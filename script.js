@@ -71,6 +71,7 @@
     if (description) description.content = text('meta.description');
     document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = text(element.dataset.i18n); });
     document.querySelectorAll('[data-i18n-aria]').forEach((element) => { element.setAttribute('aria-label', text(element.dataset.i18nAria)); });
+    document.querySelectorAll('[data-i18n-alt]').forEach((element) => { element.alt = text(element.dataset.i18nAlt); });
     document.querySelectorAll('[data-lang]').forEach((button) => { button.classList.toggle('is-active', button.dataset.lang === state.lang); button.setAttribute('aria-pressed', String(button.dataset.lang === state.lang)); });
     updateSoundButton();
   }
@@ -106,7 +107,7 @@
     const grid = document.getElementById('achievement-grid');
     const items = data('achievements.items') || [];
     const icons = { regionalPhysics: 'medal', regionalMath: 'medal', districtPhysics: 'medal', marathon: 'heart', dance: 'dance' };
-    const colors = { '1st': 'cyan', '2nd': 'pink', '3rd': 'violet', volunteer: 'green', participant: 'orange' };
+    const colors = { '1st': 'cyan', '2nd': 'pink', '3rd': 'violet', volunteer: 'green', participant: 'orange', score: 'green' };
     grid.innerHTML = items.map((item, index) => `<article class="achievement-card glass-card ${colors[item.place] || 'cyan'} reveal is-visible" style="transition-delay:${(index % 4) * 45}ms"><div class="achievement-top">${icon(icons[item.event])}<span>${item.year}</span></div><strong>${escapeHTML(text('achievements.labels', item.place))}</strong><p>${escapeHTML(text('achievements.events', item.event))}</p><span class="achievement-seal" aria-hidden="true">✦</span></article>`).join('');
   }
 
@@ -137,6 +138,100 @@
     tree.innerHTML = '<div class="tree-path" aria-hidden="true"></div>' + cards;
   }
 
+  function renderExperience() {
+    const grid = document.getElementById('exp-grid');
+    const items = data('experience.items') || [];
+    grid.innerHTML = items.map((item) => '<article class="win reveal is-visible"><div class="win-bar"><span>' + escapeHTML(text('experience.types', item.type)) + '</span><i aria-hidden="true">_ □ ✕</i></div><div class="win-body"><h3>' + escapeHTML(item.title) + '</h3><p class="win-org">' + escapeHTML(item.org) + (item.year ? ' · ' + escapeHTML(item.year) : '') + '</p><p>' + escapeHTML(item.detail) + '</p>' + (item.tags ? '<div class="tag-row">' + item.tags.map((tag) => '<span>' + escapeHTML(tag) + '</span>').join('') + '</div>' : '') + '</div></article>').join('');
+  }
+
+  function renderSkills() {
+    const board = document.getElementById('skill-board');
+    const items = data('skills.items') || [];
+    board.innerHTML = items.map((item) => {
+      const level = Math.max(0, Math.min(100, Number(item.level) || 0));
+      return '<div class="skill-row glass-card reveal is-visible"><div class="skill-top"><strong>' + escapeHTML(item.name) + '</strong><span>' + level + '%</span></div><div class="bar" role="progressbar" aria-label="' + escapeHTML(item.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + level + '"><span style="width:' + level + '%"></span></div><p>' + escapeHTML(item.note) + '</p></div>';
+    }).join('');
+  }
+
+  function renderShelf() {
+    [['book-grid', 'shelf.books', 'books'], ['film-grid', 'shelf.films', 'films']].forEach(([id, path, ic]) => {
+      document.getElementById(id).innerHTML = (data(path) || []).map((item) => '<div class="shelf-card glass-card reveal is-visible">' + icon(ic) + '<strong>' + escapeHTML(item.title) + '</strong><span>' + escapeHTML(item.by) + '</span></div>').join('');
+    });
+  }
+
+  const game = { score: 0, time: 20, best: 0, active: -1, run: null, tick: null };
+
+  function printCmd(index) {
+    const cmds = data('terminal.cmds') || [];
+    if (!cmds[index]) return;
+    state.cmd = index;
+    document.getElementById('term-out').textContent = '> ' + cmds[index].cmd + '\n' + cmds[index].out;
+  }
+
+  function renderTerminal() {
+    const cmds = data('terminal.cmds') || [];
+    document.getElementById('term-btns').innerHTML = cmds.map((c, i) => '<button type="button" class="px-btn sm" data-cmd="' + i + '">' + escapeHTML(c.cmd) + '</button>').join('');
+    printCmd(state.cmd || 0);
+    document.querySelectorAll('.gcell').forEach((cell, i) => { cell.setAttribute('aria-label', text('terminal.cell') + ' ' + (i + 1)); });
+  }
+
+  function setCell(index) {
+    document.querySelectorAll('.gcell').forEach((cell, n) => { cell.classList.toggle('on', n === index); cell.textContent = n === index ? '🐞' : ''; });
+    game.active = index;
+  }
+
+  function endGame() {
+    clearInterval(game.run); clearInterval(game.tick); game.run = null; setCell(-1);
+    game.best = Math.max(game.best, game.score);
+    document.getElementById('g-best').textContent = game.best;
+    document.getElementById('g-msg').textContent = text('terminal.over') + ' ' + game.score;
+  }
+
+  function startGame() {
+    clearInterval(game.run); clearInterval(game.tick);
+    game.score = 0; game.time = 20;
+    document.getElementById('g-score').textContent = '0';
+    document.getElementById('g-time').textContent = '20';
+    document.getElementById('g-msg').textContent = '';
+    game.run = setInterval(() => { let n; do { n = Math.floor(Math.random() * 9); } while (n === game.active); setCell(n); }, 700);
+    game.tick = setInterval(() => { game.time -= 1; document.getElementById('g-time').textContent = game.time; if (game.time <= 0) endGame(); }, 1000);
+  }
+
+  function initTerminal() {
+    const grid = document.getElementById('g-grid');
+    grid.addEventListener('click', (event) => {
+      const cell = event.target.closest('.gcell');
+      if (!cell || !game.run) return;
+      if ([...grid.children].indexOf(cell) === game.active) { game.score += 1; document.getElementById('g-score').textContent = game.score; setCell(-1); }
+    });
+    document.getElementById('g-start').addEventListener('click', startGame);
+    document.getElementById('term-btns').addEventListener('click', (event) => { const b = event.target.closest('[data-cmd]'); if (b) printCmd(Number(b.dataset.cmd)); });
+  }
+
+  function openWelcome() {
+    const welcome = document.getElementById('welcome');
+    welcome.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('go-home').focus();
+  }
+
+  function initWelcome() {
+    const welcome = document.getElementById('welcome');
+    let seen = false;
+    try { seen = window.sessionStorage.getItem('welcome-seen') === '1'; } catch (_) {}
+    if (seen) return;
+    openWelcome();
+  }
+
+  function closeWelcome(target) {
+    const welcome = document.getElementById('welcome');
+    if (welcome.hidden) return;
+    welcome.hidden = true;
+    document.body.style.overflow = '';
+    try { window.sessionStorage.setItem('welcome-seen', '1'); } catch (_) {}
+    if (target) { const el = document.getElementById(target); if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }); }
+  }
+
   function renderContact() {
     const email = text('contact.email');
     const emailLink = document.getElementById('email-link');
@@ -154,6 +249,11 @@
     renderInterests();
     renderPlans();
     renderContact();
+    renderExperience();
+    renderSkills();
+    renderShelf();
+    renderTerminal();
+    document.getElementById('ground-marq').textContent = (text('nav.about') + ' ★ ').repeat(14);
     document.querySelector('.holo-name').classList.remove('language-change');
     requestAnimationFrame(() => document.querySelector('.holo-name').classList.add('language-change'));
   }
@@ -226,10 +326,20 @@
     document.getElementById('modal-close').addEventListener('click', closeProject);
     document.getElementById('project-modal').addEventListener('click', (event) => { if (event.target.id === 'project-modal') closeProject(); });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeProject();
-      const modal = document.getElementById('project-modal');
-      if (event.key === 'Tab' && !modal.hidden) { const f = modal.querySelectorAll('a[href],button'); const first = f[0], last = f[f.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } }
+      if (event.key === 'Escape') { closeProject(); closeWelcome(); }
+      if (event.key !== 'Tab') return;
+      ['project-modal', 'welcome'].forEach((id) => {
+        const box = document.getElementById(id);
+        if (box.hidden) return;
+        const f = box.querySelectorAll('a[href],button'); const first = f[0], last = f[f.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
     });
+    document.getElementById('go-home').addEventListener('click', () => closeWelcome('top'));
+    document.getElementById('meet-me').addEventListener('click', () => closeWelcome('about'));
+    document.getElementById('show-welcome').addEventListener('click', openWelcome);
+    initTerminal();
     document.getElementById('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; updateSoundButton(); playClickSound(); });
     initPaint();
     document.getElementById('copy-email').addEventListener('click', async () => { const email = text('contact.email'); try { await navigator.clipboard.writeText(email); } catch (_) { const input = document.createElement('textarea'); input.value = email; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove(); } document.getElementById('copy-status').textContent = text('ui.emailCopied'); document.getElementById('copy-email').querySelector('span').textContent = text('ui.copied'); playClickSound(); window.setTimeout(() => { document.getElementById('copy-status').textContent = text('ui.contactHint'); document.getElementById('copy-email').querySelector('span').textContent = text('ui.copyEmail'); }, 1800); });
@@ -245,6 +355,7 @@
       try { state.locale = state.lang === 'en' ? state.english : await loadLocale(state.lang); } catch (_) { state.lang = 'en'; state.locale = state.english; }
       render();
       bindInteractions();
+      initWelcome();
     } catch (_) {
       document.body.innerHTML = '<main style="padding:2rem;color:white;background:#0b0f19;min-height:100vh">Unable to load the portfolio files. Please reload the page.</main>';
     }

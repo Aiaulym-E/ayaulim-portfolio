@@ -4,7 +4,7 @@
 Static personal portfolio of Ayaulim Erzhankyzy (KBTU, Information Systems). Pure HTML + CSS + vanilla JS. No build step, no backend, no login, no analytics. The React/Vite sources in `src/` are the original Bolt export and are NOT part of the deployed site.
 
 ## Deployed files (upload to InfinityFree /htdocs)
-`index.html`, `styles.css`, `script.js`, `locales/{kz,ru,en,zh}.json`
+`index.html`, `styles.css`, `theme.css`, `script.js`, `locales/{kz,ru,en,zh}.json`, `assets/` (profile photo, pixel font)
 
 ## Commands
 - Local preview: `python3 -m http.server 8123` then open http://localhost:8123 (needed because locale JSON is loaded with fetch).
@@ -12,7 +12,7 @@ Static personal portfolio of Ayaulim Erzhankyzy (KBTU, Information Systems). Pur
 - JSON check: `python3 -c "import json,sys;[json.load(open(f'locales/{l}.json',encoding='utf-8')) for l in ['kz','ru','en','zh']]"`
 
 ## Conventions
-- All visible text lives in `locales/*.json`; every key must exist in all four files (113 keys).
+- All visible text lives in `locales/*.json`; every key must exist in all four files (268 keys).
 - Never hard-code user-facing text in `script.js`/`index.html` (fallback error message excepted).
 - Use `textContent` or `escapeHTML`; do not inject unescaped data.
 - Respect `prefers-reduced-motion`; sound is opt-in and off by default.
@@ -23,3 +23,6 @@ Never publish phone number, home address, student ID, grades or documents. Only 
 
 ## Acceptance criteria
 See `docs/` and the report: language switch KZ/RU/EN/ZH with persistence, no horizontal scroll from 320 px, keyboard accessible, zero axe WCAG 2.1 AA violations, no console errors.
+
+## Name rule
+The owner's name is shown only in the selected language (EN `Erzhankyzy Ayaulim`, KZ/RU `Ержанқызы Аяулым`, ZH `叶尔江 阿亚吾丽`), surname first, in the About section and footer — never in the page header or hero.

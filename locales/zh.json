@@ -1,8 +1,8 @@
 {
   "meta": {
-    "name": "阿亚乌林",
-    "title": "阿亚乌林 — 信息系统专业学生",
-    "description": "阿亚乌林的互动式个人作品集，KBTU（哈萨克英国技术大学）信息系统专业学生，阿拉木图。"
+    "name": "叶尔江 阿亚吾丽",
+    "title": "2026 作品集 — KBTU 信息系统专业学生",
+    "description": "阿拉木图 KBTU 信息系统专业学生的个人作品集：教育、经历、技能、成就与计划。"
   },
   "ui": {
     "skip": "跳到内容",
@@ -29,7 +29,6 @@
     "contactHint": "打开联系频道",
     "profile": "01 / 档案",
     "contactSystem": "系统://联系",
-    "footerMark": "阿亚乌林 / 个人作品集",
     "rights": "本网站为课程作业而设计与开发。",
     "privacyTitle": "隐私",
     "privacyText": "仅公开电子邮箱。不公布电话、家庭住址、学号、成绩和证件。不使用 Cookie 或跟踪；浏览器中只保存所选语言。",
@@ -38,7 +37,15 @@
     "paintTitle": "用光作画",
     "paintHint": "用鼠标或手指绘画——向我的绘画爱好致意。",
     "paintClear": "清除",
-    "paintLabel": "装饰性绘画画布"
+    "paintLabel": "装饰性绘画画布",
+    "brand": "作品集 2026",
+    "footerName": "叶尔江 阿亚吾丽",
+    "welcomeSmall": "你好",
+    "welcomeBig": "欢迎",
+    "goHome": "进入首页",
+    "meetMe": "认识我",
+    "player": "玩家 01",
+    "welcomeBtn": "欢迎页"
   },
   "nav": {
     "about": "关于我",
@@ -47,7 +54,10 @@
     "projects": "项目",
     "interests": "兴趣爱好",
     "plans": "未来规划",
-    "contact": "联系方式"
+    "contact": "联系方式",
+    "experience": "经历",
+    "skills": "技能",
+    "shelf": "书架"
   },
   "hero": {
     "eyebrow": "玩家档案 / 信息系统",
@@ -55,13 +65,14 @@
     "university": "KBTU — 哈萨克英国技术大学",
     "city": "阿拉木图",
     "tagline": "多语言思维，持续运行的系统。",
-    "hint": "下一章，从这里开始"
+    "hint": "下一章，从这里开始",
+    "title": "2026 作品集"
   },
   "about": {
     "title": "关于我",
     "stage": "01",
     "lead": "用多种语言观察世界，也用系统思维解决问题。",
-    "body1": "我是阿亚乌林（Аяулым Ержанқызы），目前在阿拉木图的 KBTU 攻读信息系统专业，大学三年级。我的求学经历比较特别：小学和初中在中国完成，之后进入第173中学学习。",
+    "body1": "我是阿拉木图 KBTU 信息系统专业的大三学生。我的求学经历比较特别：先在中国读完小学和初中，之后就读于 173 号高中，再进入大学。",
     "body2": "在不同语言和教育体系之间成长，让我学会了快速适应，也学会了从多个角度看问题。我会说哈萨克语、俄语、英语和中文，喜欢用这四种语言连接不同的人和想法。",
     "stats": {
       "major": "专业",
@@ -70,7 +81,10 @@
       "languagesValue": "哈 / 俄 / 英 / 中",
       "base": "城市",
       "baseValue": "阿拉木图"
-    }
+    },
+    "name": "叶尔江 阿亚吾丽",
+    "photoAlt": "网站主人的肖像照",
+    "body3": "课余时间我喜欢读书、看电影、绘画、瑜伽、攀岩和游泳。我做过两个网站——售票网站和问答式学习网站——也做过会计和接待中国游客的导游。接下来我想在 SQL、Python、Excel 和 Power BI 方面继续提升，成为信息系统分析师或顾问。"
   },
   "education": {
     "title": "教育任务线",
@@ -100,21 +114,23 @@
   },
   "achievements": {
     "title": "成就仓库",
-    "stage": "03",
+    "stage": "05",
     "lead": "2018 至 2024 年解锁的里程碑。",
     "labels": {
       "1st": "一等奖",
       "2nd": "二等奖",
       "3rd": "三等奖",
       "volunteer": "志愿者",
-      "participant": "参与者"
+      "participant": "参与者",
+      "score": "6.5 分"
     },
     "events": {
       "regionalPhysics": "州级物理奥林匹克竞赛",
       "regionalMath": "州级数学奥林匹克竞赛",
       "districtPhysics": "区级物理奥林匹克竞赛",
       "marathon": "马拉松",
-      "dance": "舞蹈比赛"
+      "dance": "舞蹈比赛",
+      "ielts": "IELTS"
     },
     "items": [
       {
@@ -166,12 +182,17 @@
         "place": "participant",
         "event": "dance",
         "year": 2018
+      },
+      {
+        "place": "score",
+        "event": "ielts",
+        "year": 2022
       }
     ]
   },
   "projects": {
     "title": "项目装备",
-    "stage": "04",
+    "stage": "06",
     "lead": "围绕人、数据和实用系统展开的个人创作。",
     "items": {
       "tickets": {
@@ -200,7 +221,7 @@
   },
   "interests": {
     "title": "支线任务",
-    "stage": "05",
+    "stage": "07",
     "lead": "让能量条持续充满的活动。",
     "items": {
       "books": "阅读",
@@ -213,7 +234,7 @@
   },
   "plans": {
     "title": "技能树",
-    "stage": "06",
+    "stage": "09",
     "lead": "一步一步，解锁下一项能力。",
     "short": {
       "label": "短期目标",
@@ -241,11 +262,159 @@
   },
   "contact": {
     "title": "开放频道",
-    "stage": "07",
+    "stage": "10",
     "lead": "有问题、想法，或者想分享一项任务吗？",
     "label": "公开联系频道",
     "email": "aiaulymerzhan550@gmail.com",
     "send": "发送消息",
     "availability": "频道状态：开放"
+  },
+  "experience": {
+    "stage": "03",
+    "title": "工作经历",
+    "lead": "我工作过的地方和我使用的工具。",
+    "types": {
+      "work": "工作",
+      "guide": "导游"
+    },
+    "items": [
+      {
+        "type": "work",
+        "title": "会计",
+        "org": "Miras Prosperity Nexus",
+        "year": "2026",
+        "detail": "在 Miras Prosperity Nexus 公司担任会计。",
+        "tags": [
+          "1C",
+          "Excel",
+          "Word",
+          "翻译"
+        ]
+      },
+      {
+        "type": "guide",
+        "title": "导游",
+        "org": "阿拉木图",
+        "year": "",
+        "detail": "带领来自中国的游客游览阿拉木图。"
+      }
+    ]
+  },
+  "skills": {
+    "stage": "04",
+    "title": "数据技能",
+    "lead": "我正在练习的技能迷你仪表板。",
+    "learningTitle": "我现在在学什么",
+    "learning": "我目前正在加强 SQL 和 Python 基础，制作我的第一个 Power BI 仪表板，并准备数据分析的初级认证。",
+    "items": [
+      {
+        "name": "SQL",
+        "level": 60,
+        "note": "正在学习连接、筛选和基础查询"
+      },
+      {
+        "name": "Python",
+        "level": 55,
+        "note": "练习数据清洗和简单脚本"
+      },
+      {
+        "name": "Excel",
+        "level": 75,
+        "note": "公式、数据透视表、图表"
+      },
+      {
+        "name": "Power BI",
+        "level": 40,
+        "note": "正在制作第一个仪表板"
+      }
+    ]
+  },
+  "shelf": {
+    "stage": "08",
+    "title": "正在读 / 正在看",
+    "lead": "我当前清单中的书籍和影片。",
+    "booksTitle": "书籍",
+    "filmsTitle": "电影与纪录片",
+    "tagline": "数据、技术、语言与创意的融合。",
+    "books": [
+      {
+        "title": "原子习惯",
+        "by": "詹姆斯·克利尔"
+      },
+      {
+        "title": "深度工作",
+        "by": "卡尔·纽波特"
+      },
+      {
+        "title": "程序员修炼之道",
+        "by": "安德鲁·亨特、戴维·托马斯"
+      },
+      {
+        "title": "思考，快与慢",
+        "by": "丹尼尔·卡尼曼"
+      },
+      {
+        "title": "人类简史",
+        "by": "尤瓦尔·赫拉利"
+      },
+      {
+        "title": "统计的艺术",
+        "by": "大卫·施皮格哈尔特"
+      }
+    ],
+    "films": [
+      {
+        "title": "社交困境",
+        "by": "杰夫·奥尔洛夫斯基"
+      },
+      {
+        "title": "关键少数",
+        "by": "西奥多·梅尔菲"
+      },
+      {
+        "title": "模仿游戏",
+        "by": "莫腾·泰杜姆"
+      },
+      {
+        "title": "降临",
+        "by": "丹尼斯·维伦纽瓦"
+      },
+      {
+        "title": "走进比尔·盖茨的大脑",
+        "by": "戴维斯·古根海姆"
+      },
+      {
+        "title": "徒手攀岩",
+        "by": "金国威、伊丽莎白·柴·瓦萨瑞里"
+      }
+    ]
+  },
+  "terminal": {
+    "title": "ABOUT.EXE / 捉虫游戏",
+    "cmds": [
+      {
+        "cmd": "whoami",
+        "out": "信息系统专业学生，KBTU，阿拉木图"
+      },
+      {
+        "cmd": "languages",
+        "out": "哈萨克语、俄语、英语、中文"
+      },
+      {
+        "cmd": "skills",
+        "out": "SQL, Python, Excel, Power BI, 1C, Word"
+      },
+      {
+        "cmd": "goals",
+        "out": "商业、数据或系统分析师 → 信息系统顾问"
+      }
+    ],
+    "score": "得分",
+    "time": "时间",
+    "best": "最高",
+    "play": "开始",
+    "hint": "在虫子躲起来之前点击它们！",
+    "over": "游戏结束 — 得分",
+    "cell": "格子"
   }
 }

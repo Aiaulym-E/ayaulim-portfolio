@@ -3,17 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0F19" />
-    <meta name="description" content="Аяулым Ержанқызы — Information Systems student at KBTU in Almaty." />
+    <meta name="theme-color" content="#0B0613" />
+    <meta name="description" content="Personal portfolio of an Information Systems student at KBTU, Almaty." />
     <title>Аяулым Ержанқызы — Information Systems Student</title>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ayaulim Erzhankyzy — Personal Portfolio" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='900' text-anchor='middle' fill='%2300f0ff' font-family='Arial'%3EAE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
   </head>
   <body>
     <noscript><p style="padding:24px;color:#fff;background:#0b0f19">Please enable JavaScript to view this portfolio. / JavaScript қосыңыз. / Включите JavaScript. / 请启用 JavaScript。</p></noscript>
+    <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+      <div class="terrain" aria-hidden="true"></div>
+      <div class="welcome-in">
+        <p class="w-small"><span aria-hidden="true">✦</span> <span data-i18n="ui.welcomeSmall"></span> <span aria-hidden="true">✦</span></p>
+        <h2 class="w-big" id="welcome-title" data-i18n="ui.welcomeBig"></h2>
+        <p class="w-stars" aria-hidden="true">✦ ✦ ✦</p>
+        <div class="w-actions"><button type="button" class="px-btn" id="go-home" data-i18n="ui.goHome"></button><button type="button" class="px-btn alt" id="meet-me" data-i18n="ui.meetMe"></button></div>
+        <div class="language-console w-lang" role="group" data-i18n-aria="ui.selectLanguage"><button type="button" data-lang="kz" lang="kk">KZ</button><button type="button" data-lang="ru" lang="ru">RU</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh">ZH</button></div>
+      </div>
+    </div>
     <div class="site-shell">
       <div class="starfield" aria-hidden="true"></div>
       <div class="grid-overlay" aria-hidden="true"></div>
@@ -22,22 +33,26 @@
 
       <header class="hud-nav">
         <div class="hud-brand">
-          <a href="#top" data-i18n-aria="meta.name" class="brand-link">
+          <a href="#top" data-i18n-aria="ui.brand" class="brand-link">
             <span class="brand-mark">AE</span>
-            <span class="brand-copy"><strong data-i18n="ui.footerMark"></strong><small data-i18n="ui.system"></small></span>
+            <span class="brand-copy"><strong data-i18n="ui.brand"></strong><small data-i18n="ui.system"></small></span>
           </a>
           <span class="online-dot" role="img" data-i18n-aria="ui.online"></span>
         </div>
         <nav class="hud-links" aria-label="Sections" data-i18n-aria="ui.menu">
           <button type="button" data-scroll="about"><span class="nav-index">01</span><span data-i18n="nav.about"></span></button>
           <button type="button" data-scroll="education"><span class="nav-index">02</span><span data-i18n="nav.education"></span></button>
-          <button type="button" data-scroll="achievements"><span class="nav-index">03</span><span data-i18n="nav.achievements"></span></button>
-          <button type="button" data-scroll="projects"><span class="nav-index">04</span><span data-i18n="nav.projects"></span></button>
-          <button type="button" data-scroll="interests"><span class="nav-index">05</span><span data-i18n="nav.interests"></span></button>
-          <button type="button" data-scroll="plans"><span class="nav-index">06</span><span data-i18n="nav.plans"></span></button>
-          <button type="button" data-scroll="contact"><span class="nav-index">07</span><span data-i18n="nav.contact"></span></button>
+          <button type="button" data-scroll="experience"><span class="nav-index">03</span><span data-i18n="nav.experience"></span></button>
+          <button type="button" data-scroll="skills"><span class="nav-index">04</span><span data-i18n="nav.skills"></span></button>
+          <button type="button" data-scroll="achievements"><span class="nav-index">05</span><span data-i18n="nav.achievements"></span></button>
+          <button type="button" data-scroll="projects"><span class="nav-index">06</span><span data-i18n="nav.projects"></span></button>
+          <button type="button" data-scroll="interests"><span class="nav-index">07</span><span data-i18n="nav.interests"></span></button>
+          <button type="button" data-scroll="shelf"><span class="nav-index">08</span><span data-i18n="nav.shelf"></span></button>
+          <button type="button" data-scroll="plans"><span class="nav-index">09</span><span data-i18n="nav.plans"></span></button>
+          <button type="button" data-scroll="contact"><span class="nav-index">10</span><span data-i18n="nav.contact"></span></button>
         </nav>
         <div class="hud-controls">
+          <button type="button" class="home-btn" id="show-welcome" data-i18n-aria="ui.welcomeBtn"><span data-i18n="ui.welcomeBtn"></span></button>
           <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false"></button>
           <div class="language-console" role="group" data-i18n-aria="ui.selectLanguage">
             <button type="button" data-lang="kz" lang="kk">KZ</button>
@@ -55,7 +70,7 @@
           <div class="hero-orbit orbit-two" aria-hidden="true"></div>
           <div class="hero-content content-wrap">
             <div class="hero-kicker"><span class="pulse-ring"></span><span data-i18n="hero.eyebrow"></span></div>
-            <h1 class="holo-name" data-i18n="meta.name"></h1>
+            <h1 class="holo-name" data-i18n="hero.title"></h1>
             <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
             <div class="hero-meta"><span data-i18n="hero.university"></span><span class="meta-separator">/</span><span data-i18n="hero.city"></span></div>
             <div class="hero-actions"><button type="button" class="game-button primary-button" data-scroll="about"><span data-i18n="ui.enter"></span></button><span class="hero-hint" data-i18n="hero.hint"></span></div>
@@ -63,14 +78,30 @@
           <div class="hero-footer content-wrap"><span data-i18n="ui.location"></span><span class="hero-line"></span><span data-i18n="hero.tagline"></span><span data-i18n="ui.year"></span></div>
         </section>
 
+        <div class="ground" aria-hidden="true"><div id="ground-marq"></div></div>
+
         <section id="about" class="stage-shell content-wrap section-stage">
           <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="about.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="about.stage"></span></div><h2 data-i18n="about.title"></h2><p data-i18n="about.lead"></p></div>
           <div class="about-grid">
-            <article class="glass-card about-card reveal"><span class="card-corner" data-i18n="ui.profile"></span><p class="about-lead" data-i18n="about.lead"></p><div class="about-copy"><p data-i18n="about.body1"></p><p data-i18n="about.body2"></p></div></article>
+            <article class="glass-card about-card reveal"><span class="card-corner" data-i18n="ui.profile"></span><p class="about-lead" data-i18n="about.lead"></p><div class="about-copy"><p data-i18n="about.body1"></p><p data-i18n="about.body2"></p><p data-i18n="about.body3"></p></div></article>
+            <div class="side"><div class="player console reveal"><div class="screen"><img src="assets/profile.jpg" width="640" height="857" alt="" data-i18n-alt="about.photoAlt" decoding="async" /></div><div class="hinge" aria-hidden="true"></div><div class="screen screen-b"><span class="stage-label" data-i18n="ui.player"></span><h3 class="player-name" data-i18n="about.name"></h3><p data-i18n="ui.identity"></p></div><div class="pad" aria-hidden="true"><i></i><b></b><b></b></div></div>
             <div class="stats-stack">
               <div class="stat-card glass-card reveal"><span data-i18n="about.stats.major"></span><strong data-i18n="about.stats.majorValue"></strong></div>
               <div class="stat-card glass-card reveal"><span data-i18n="about.stats.languages"></span><strong data-i18n="about.stats.languagesValue"></strong></div>
               <div class="stat-card glass-card reveal"><span data-i18n="about.stats.base"></span><strong data-i18n="about.stats.baseValue"></strong></div>
+            </div>
+            </div>
+          </div>
+          <div class="computer reveal">
+            <div class="pc-top"><span class="stage-label" data-i18n="terminal.title"></span><i aria-hidden="true">_ □ ✕</i></div>
+            <div class="pc-body">
+              <div class="term"><div class="term-btns" id="term-btns"></div><pre class="term-out" id="term-out" aria-live="polite"></pre></div>
+              <div class="game">
+                <div class="game-hud"><span><span data-i18n="terminal.score"></span> <b id="g-score">0</b></span><span><span data-i18n="terminal.time"></span> <b id="g-time">20</b></span><span><span data-i18n="terminal.best"></span> <b id="g-best">0</b></span></div>
+                <div class="game-grid" id="g-grid"><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button><button type="button" class="gcell"></button></div>
+                <div class="game-foot"><button type="button" class="px-btn sm" id="g-start" data-i18n="terminal.play"></button><span id="g-msg" aria-live="polite"></span></div>
+                <p class="g-hint" data-i18n="terminal.hint"></p>
+              </div>
             </div>
           </div>
         </section>
@@ -78,6 +109,17 @@
         <section id="education" class="stage-shell content-wrap section-stage">
           <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="education.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="education.stage"></span></div><h2 data-i18n="education.title"></h2><p data-i18n="education.lead"></p></div>
           <div class="quest-map glass-card reveal"><div class="map-grid" aria-hidden="true"></div><div class="quest-line" aria-hidden="true"></div><ol class="quest-list" id="education-list"></ol><p class="map-note" data-i18n="education.note"></p></div>
+        </section>
+
+        <section id="experience" class="stage-shell content-wrap section-stage">
+          <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="experience.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="experience.stage"></span></div><h2 data-i18n="experience.title"></h2><p data-i18n="experience.lead"></p></div>
+          <div class="exp-grid" id="exp-grid"></div>
+        </section>
+
+        <section id="skills" class="stage-shell content-wrap section-stage">
+          <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="skills.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="skills.stage"></span></div><h2 data-i18n="skills.title"></h2><p data-i18n="skills.lead"></p></div>
+          <div class="skill-board" id="skill-board"></div>
+          <div class="learn glass-card reveal"><span class="quest-status" data-i18n="skills.learningTitle"></span><p data-i18n="skills.learning"></p></div>
         </section>
 
         <section id="achievements" class="stage-shell content-wrap section-stage">
@@ -96,6 +138,13 @@
           <div class="paint-card glass-card reveal"><div class="paint-head"><div><span class="quest-status" data-i18n="ui.paintTitle"></span><p class="paint-hint" data-i18n="ui.paintHint"></p></div><button type="button" class="game-button" id="paint-clear"><span data-i18n="ui.paintClear"></span></button></div><canvas id="paint-canvas" height="220" role="img" data-i18n-aria="ui.paintLabel"></canvas></div>
         </section>
 
+        <section id="shelf" class="stage-shell content-wrap section-stage">
+          <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="shelf.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="shelf.stage"></span></div><h2 data-i18n="shelf.title"></h2><p data-i18n="shelf.lead"></p></div>
+          <h3 class="shelf-sub" data-i18n="shelf.booksTitle"></h3><div class="shelf-grid" id="book-grid"></div>
+          <h3 class="shelf-sub" data-i18n="shelf.filmsTitle"></h3><div class="shelf-grid" id="film-grid"></div>
+          <p class="tagline" data-i18n="shelf.tagline"></p>
+        </section>
+
         <section id="plans" class="stage-shell content-wrap section-stage">
           <div class="section-heading"><div class="stage-label"><span data-i18n="ui.stage"></span> <span data-i18n="plans.stage"></span><span class="stage-line"></span><span data-i18n="ui.level"></span> <span data-i18n="plans.stage"></span></div><h2 data-i18n="plans.title"></h2><p data-i18n="plans.lead"></p></div>
           <div class="skill-tree" id="skill-tree"></div>
@@ -112,7 +161,7 @@
       </main>
 
       <aside class="privacy-note content-wrap" aria-labelledby="privacy-title"><strong id="privacy-title" data-i18n="ui.privacyTitle"></strong><p data-i18n="ui.privacyText"></p></aside>
-      <footer class="site-footer content-wrap"><span data-i18n="ui.footerMark"></span><span data-i18n="ui.rights"></span><span data-i18n="ui.location"></span></footer>
+      <footer class="site-footer content-wrap"><span data-i18n="ui.footerName"></span><span data-i18n="ui.rights"></span><span data-i18n="ui.location"></span></footer>
     </div>
 
     <div class="modal-backdrop" id="project-modal" hidden>

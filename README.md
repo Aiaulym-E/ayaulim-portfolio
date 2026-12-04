@@ -54,3 +54,18 @@ The locale files are loaded by the browser from the `locales` folder. Keep that 
 - Fixed the hero layout (name was stuck to the left edge on wide screens).
 - New "Paint with light" canvas in Interests, inspired by the painting hobby.
 - Added `AGENTS.md` and `docs/diagrams/` (Mermaid sources + PNG).
+
+## Version 3 changes
+
+- New pink pixel-game theme (`theme.css`) and a welcome page (shown once per browser session; Esc or buttons close it).
+- Home screen is "2026 Portfolio"; the name appears in the selected language only (surname first) in the About section with the profile photo; a WELCOME button in the top bar reopens the welcome page.
+- New sections: Work Log (experience), Data Skills mini-dashboard, Now Reading / Watching shelf; IELTS 6.5 (2022) added to Achievements.
+- All new text is in the four `locales/*.json` files (268 keys each).
+
+## Credits and licences
+
+- Font: Press Start 2P, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+- Profile photo: owner's own photo, published with her consent.
+- No other third-party code or images are deployed.
+
+- About now has a retro computer: terminal commands (whoami, languages, skills, goals) and a small Bug Hunter game.
