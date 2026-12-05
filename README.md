@@ -59,8 +59,8 @@ The locale files are loaded by the browser from the `locales` folder. Keep that 
 
 - New pink pixel-game theme (`theme.css`) and a welcome page (shown once per browser session; Esc or buttons close it).
 - Home screen is "2026 Portfolio"; the name appears in the selected language only (surname first) in the About section with the profile photo; a WELCOME button in the top bar reopens the welcome page.
-- New sections: Work Log (experience), Data Skills mini-dashboard, Now Reading / Watching shelf; IELTS 6.5 (2022) added to Achievements.
-- All new text is in the four `locales/*.json` files (268 keys each).
+- New sections: Work Log (experience), Data Skills mini-dashboard, Read & Watched shelf shelf; IELTS 6.5 (2022) added to Achievements.
+- All new text is in the four `locales/*.json` files (286 keys each).
 
 ## Credits and licences
 
@@ -69,3 +69,9 @@ The locale files are loaded by the browser from the `locales` folder. Keep that 
 - No other third-party code or images are deployed.
 
 - About now has a retro computer: terminal commands (whoami, languages, skills, goals) and a small Bug Hunter game.
+
+## Version 4 changes
+
+- Welcome page redesigned as a retro desktop (windows, loading hearts, pixel computer, taskbar).
+- New skill-tree text (data / QA / frontend goals); new books and films lists; Altyn Belgi 2024 added to Achievements.
+- Removed the footer and the bottom privacy block; a one-line privacy note is kept in Contact.

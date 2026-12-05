@@ -12,7 +12,7 @@ Static personal portfolio of Ayaulim Erzhankyzy (KBTU, Information Systems). Pur
 - JSON check: `python3 -c "import json,sys;[json.load(open(f'locales/{l}.json',encoding='utf-8')) for l in ['kz','ru','en','zh']]"`
 
 ## Conventions
-- All visible text lives in `locales/*.json`; every key must exist in all four files (268 keys).
+- All visible text lives in `locales/*.json`; every key must exist in all four files (286 keys).
 - Never hard-code user-facing text in `script.js`/`index.html` (fallback error message excepted).
 - Use `textContent` or `escapeHTML`; do not inject unescaped data.
 - Respect `prefers-reduced-motion`; sound is opt-in and off by default.
@@ -25,4 +25,4 @@ Never publish phone number, home address, student ID, grades or documents. Only 
 See `docs/` and the report: language switch KZ/RU/EN/ZH with persistence, no horizontal scroll from 320 px, keyboard accessible, zero axe WCAG 2.1 AA violations, no console errors.
 
 ## Name rule
-The owner's name is shown only in the selected language (EN `Erzhankyzy Ayaulim`, KZ/RU `Ержанқызы Аяулым`, ZH `叶尔江 阿亚吾丽`), surname first, in the About section and footer — never in the page header or hero.
+The owner's name is shown only in the About section, in the selected language (EN `Erzhankyzy Ayaulim`, KZ/RU `Ержанқызы Аяулым`, ZH `叶尔江 阿亚吾丽`), surname first — never in the header, hero or footer. There is no footer. A one-line privacy note sits in the Contact section (the assignment requires a short privacy statement).

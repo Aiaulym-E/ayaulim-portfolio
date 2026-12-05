@@ -29,9 +29,6 @@
     "contactHint": "Open communication channel",
     "profile": "01 / PROFILE",
     "contactSystem": "SYS://CONTACT",
-    "rights": "Built as a student assignment.",
-    "privacyTitle": "PRIVACY",
-    "privacyText": "Only a public email is shown. No phone, home address, student ID, grades or documents are published. No cookies or tracking; only your language choice is saved in your browser.",
     "soundOn": "SOUND: ON",
     "soundOff": "SOUND: OFF",
     "paintTitle": "PAINT WITH LIGHT",
@@ -39,13 +36,20 @@
     "paintClear": "CLEAR",
     "paintLabel": "Decorative drawing canvas",
     "brand": "PORTFOLIO 2026",
-    "footerName": "Erzhankyzy Ayaulim",
     "welcomeSmall": "HELLO AND",
     "welcomeBig": "WELCOME",
     "goHome": "GO HOME",
-    "meetMe": "MEET ME",
     "player": "PLAYER 01",
-    "welcomeBtn": "WELCOME"
+    "welcomeBtn": "WELCOME",
+    "contactNote": "Public email only — no phone, address, student ID or grades are published.",
+    "wTitle": "Welcome to Portfolio OS",
+    "wVersion": "Version 2026.1 · KBTU",
+    "wLoading": "Loading",
+    "wLoadText": "Please wait while the system loads the portfolio…",
+    "wMsgTitle": "Message",
+    "wMsg": "You have a new message from System.",
+    "wOk": "OK",
+    "wStart": "Start"
   },
   "nav": {
     "about": "About",
@@ -84,7 +88,7 @@
     },
     "name": "Erzhankyzy Ayaulim",
     "photoAlt": "Portrait of the site owner",
-    "body3": "Outside class I enjoy reading, films, painting, yoga, climbing and swimming. I have built two websites — a ticket-selling site and a quiz-style study site — and I have worked as an accountant and as a guide for visitors from China. Next, I want to grow in SQL, Python, Excel and Power BI and become an Information Systems analyst or consultant."
+    "body3": "Outside class I enjoy reading, films, painting, yoga, climbing and swimming. I have built two websites — a ticket-selling site and a quiz-style study site — and I have worked as an accountant and as a guide for visitors from China. Next, I want to grow in SQL, Python, Excel, Power BI and frontend basics and become a Data Analyst, Systems Analyst or QA Lead."
   },
   "education": {
     "title": "Education Quest",
@@ -122,7 +126,8 @@
       "3rd": "3RD PLACE",
       "volunteer": "VOLUNTEER",
       "participant": "PARTICIPANT",
-      "score": "SCORE 6.5"
+      "score": "SCORE 6.5",
+      "award": "AWARD"
     },
     "events": {
       "regionalPhysics": "Regional Physics Olympiad",
@@ -130,7 +135,8 @@
       "districtPhysics": "District Physics Olympiad",
       "marathon": "Marathon",
       "dance": "Dance competition",
-      "ielts": "IELTS"
+      "ielts": "IELTS",
+      "altyn": "Altyn Belgi — finished school with excellent results"
     },
     "items": [
       {
@@ -187,6 +193,11 @@
         "place": "score",
         "event": "ielts",
         "year": 2022
+      },
+      {
+        "place": "award",
+        "event": "altyn",
+        "year": 2024
       }
     ]
   },
@@ -240,23 +251,27 @@
       "label": "SHORT TERM",
       "title": "Build the toolkit",
       "items": [
-        "Strengthen technical skills in SQL, Python, Excel, and Power BI",
-        "Complete a beginner certification such as Google Data Analytics or a cybersecurity fundamentals course",
-        "Build a portfolio project such as a student club expense tracker or a small dashboard"
+        "Deepen technical skills in SQL, Python, Excel, Power BI, and frontend basics (HTML/CSS/JS)",
+        "Earn a beginner certification in Data Analytics, QA Testing, or Cybersecurity",
+        "Build a portfolio project, such as a student club expense tracker or a responsive web dashboard"
       ]
     },
     "medium": {
       "label": "MEDIUM TERM",
       "title": "Enter the field",
       "items": [
-        "Gain an internship as a business analyst, data analyst, IT support assistant, or systems analyst"
+        "Secure an internship in QA Testing, Frontend Development, or Business/Systems Analysis",
+        "Gain hands-on experience by translating business requirements into technical solutions",
+        "Practice finding bugs, writing test cases, or analyzing datasets in a real-world environment"
       ]
     },
     "long": {
       "label": "LONG TERM",
-      "title": "Design better systems",
+      "title": "Master your path",
       "items": [
-        "Become an Information Systems analyst or consultant who helps organizations design efficient, secure, and useful systems"
+        "Advance into a specialized role as a Data Analyst, Systems Analyst, or QA Lead",
+        "Design efficient, secure, and user-friendly digital systems",
+        "Bridge the gap between business needs and technical execution for organizations"
       ]
     }
   },
@@ -331,8 +346,8 @@
   },
   "shelf": {
     "stage": "08",
-    "title": "Now Reading / Watching",
-    "lead": "Books and films on my current list.",
+    "title": "Read & Watched",
+    "lead": "Books I have read and films I have watched.",
     "booksTitle": "Books",
     "filmsTitle": "Films & Docs",
     "tagline": "A mix of data, technology, language, and creativity.",
@@ -342,50 +357,50 @@
         "by": "James Clear"
       },
       {
-        "title": "Deep Work",
-        "by": "Cal Newport"
+        "title": "Educated",
+        "by": "Tara Westover"
       },
       {
-        "title": "The Pragmatic Programmer",
-        "by": "Andrew Hunt & David Thomas"
+        "title": "The Sorrows of Satan",
+        "by": "Marie Corelli"
       },
       {
-        "title": "Thinking, Fast and Slow",
-        "by": "Daniel Kahneman"
+        "title": "The Courage to Be Disliked",
+        "by": "Ichiro Kishimi & Fumitake Koga"
       },
       {
-        "title": "Sapiens",
-        "by": "Yuval Noah Harari"
+        "title": "Six of Crows",
+        "by": "Leigh Bardugo"
       },
       {
-        "title": "The Art of Statistics",
-        "by": "David Spiegelhalter"
+        "title": "Rich Dad Poor Dad",
+        "by": "Robert Kiyosaki"
       }
     ],
     "films": [
       {
-        "title": "The Social Dilemma",
-        "by": "Jeff Orlowski"
+        "title": "The Martian",
+        "by": "Ridley Scott"
       },
       {
-        "title": "Hidden Figures",
-        "by": "Theodore Melfi"
+        "title": "The Intouchables",
+        "by": "Olivier Nakache & Éric Toledano"
       },
       {
-        "title": "The Imitation Game",
-        "by": "Morten Tyldum"
+        "title": "Home",
+        "by": "Yann Arthus-Bertrand"
       },
       {
-        "title": "Arrival",
-        "by": "Denis Villeneuve"
+        "title": "How to Train Your Dragon",
+        "by": "Chris Sanders & Dean DeBlois"
       },
       {
-        "title": "Inside Bill's Brain: Decoding Bill Gates",
-        "by": "Davis Guggenheim"
+        "title": "Green Book",
+        "by": "Peter Farrelly"
       },
       {
-        "title": "Free Solo",
-        "by": "Jimmy Chin & Elizabeth Chai Vasarhelyi"
+        "title": "The Shawshank Redemption",
+        "by": "Frank Darabont"
       }
     ]
   },
@@ -406,7 +421,7 @@
       },
       {
         "cmd": "goals",
-        "out": "Business, data or systems analyst → Information Systems consultant"
+        "out": "Data Analyst, Systems Analyst or QA Lead"
       }
     ],
     "score": "SCORE",

@@ -17,13 +17,15 @@
     <noscript><p style="padding:24px;color:#fff;background:#0b0f19">Please enable JavaScript to view this portfolio. / JavaScript қосыңыз. / Включите JavaScript. / 请启用 JavaScript。</p></noscript>
     <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
       <div class="terrain" aria-hidden="true"></div>
-      <div class="welcome-in">
-        <p class="w-small"><span aria-hidden="true">✦</span> <span data-i18n="ui.welcomeSmall"></span> <span aria-hidden="true">✦</span></p>
-        <h2 class="w-big" id="welcome-title" data-i18n="ui.welcomeBig"></h2>
-        <p class="w-stars" aria-hidden="true">✦ ✦ ✦</p>
-        <div class="w-actions"><button type="button" class="px-btn" id="go-home" data-i18n="ui.goHome"></button><button type="button" class="px-btn alt" id="meet-me" data-i18n="ui.meetMe"></button></div>
+      <div class="wwin w-load" aria-hidden="true"><div class="wbar"><span data-i18n="ui.wLoading"></span><i>_ □ ✕</i></div><div class="wbody"><p data-i18n="ui.wLoadText"></p><div class="hearts"><span>♥♥♥♥♥♥♥♥♥♥</span><span class="on">♥♥♥♥♥♥♥♥♥♥</span></div></div></div>
+      <div class="wwin w-msg" aria-hidden="true"><div class="wbar"><span data-i18n="ui.wMsgTitle"></span><i>□ ✕</i></div><div class="wbody"><p><span>♥ </span><span data-i18n="ui.wMsg"></span></p><b class="wok" data-i18n="ui.wOk"></b></div></div>
+      <div class="wwin w-main">
+        <div class="wbar"><span><span aria-hidden="true">✦ </span><span data-i18n="ui.welcomeSmall"></span></span><i aria-hidden="true">_ □ ✕</i></div>
+        <div class="wbody wmain-body"><svg class="pc" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><g stroke="#3a2b3a" stroke-width="1"><rect x="4.5" y="3.5" width="23" height="18" fill="#e4dfe9"/><rect x="7.5" y="6.5" width="17" height="12" fill="#9fd8c4"/><rect x="12.5" y="21.5" width="7" height="3" fill="#e4dfe9"/><rect x="5.5" y="25.5" width="21" height="4" fill="#f4b6d2"/></g><rect x="13" y="10" width="2" height="2" fill="#ff5fae"/><rect x="17" y="10" width="2" height="2" fill="#ff5fae"/><rect x="12" y="12" width="8" height="2" fill="#ff5fae"/><rect x="14" y="14" width="4" height="2" fill="#ff5fae"/></svg><div><h2 class="w-big" id="welcome-title" data-i18n="ui.welcomeBig"></h2><p class="w-title" data-i18n="ui.wTitle"></p><p class="w-ver" data-i18n="ui.wVersion"></p>
+          <div class="w-actions"><button type="button" class="px-btn" id="go-home" data-i18n="ui.goHome"></button></div></div></div>
         <div class="language-console w-lang" role="group" data-i18n-aria="ui.selectLanguage"><button type="button" data-lang="kz" lang="kk">KZ</button><button type="button" data-lang="ru" lang="ru">RU</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh">ZH</button></div>
       </div>
+      <div class="taskbar" aria-hidden="true"><span class="start">✦ <span data-i18n="ui.wStart"></span></span><span data-i18n="ui.welcomeBig"></span><span class="clock">2026</span></div>
     </div>
     <div class="site-shell">
       <div class="starfield" aria-hidden="true"></div>
@@ -157,11 +159,9 @@
             <div class="console-body"><div><span class="console-label" data-i18n="contact.label"></span><a class="email-display" id="email-link"></a></div><div class="console-actions"><button type="button" class="game-button" id="copy-email"><span data-i18n="ui.copyEmail"></span></button><a class="game-button secondary-button" id="send-email"><span data-i18n="contact.send"></span></a></div></div>
             <p class="copy-status" id="copy-status" aria-live="polite" data-i18n="ui.contactHint"></p>
           </div>
+          <p class="contact-note" data-i18n="ui.contactNote"></p>
         </section>
       </main>
-
-      <aside class="privacy-note content-wrap" aria-labelledby="privacy-title"><strong id="privacy-title" data-i18n="ui.privacyTitle"></strong><p data-i18n="ui.privacyText"></p></aside>
-      <footer class="site-footer content-wrap"><span data-i18n="ui.footerName"></span><span data-i18n="ui.rights"></span><span data-i18n="ui.location"></span></footer>
     </div>
 
     <div class="modal-backdrop" id="project-modal" hidden>

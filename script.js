@@ -107,7 +107,7 @@
     const grid = document.getElementById('achievement-grid');
     const items = data('achievements.items') || [];
     const icons = { regionalPhysics: 'medal', regionalMath: 'medal', districtPhysics: 'medal', marathon: 'heart', dance: 'dance' };
-    const colors = { '1st': 'cyan', '2nd': 'pink', '3rd': 'violet', volunteer: 'green', participant: 'orange', score: 'green' };
+    const colors = { '1st': 'cyan', '2nd': 'pink', '3rd': 'violet', volunteer: 'green', participant: 'orange', score: 'green', award: 'orange' };
     grid.innerHTML = items.map((item, index) => `<article class="achievement-card glass-card ${colors[item.place] || 'cyan'} reveal is-visible" style="transition-delay:${(index % 4) * 45}ms"><div class="achievement-top">${icon(icons[item.event])}<span>${item.year}</span></div><strong>${escapeHTML(text('achievements.labels', item.place))}</strong><p>${escapeHTML(text('achievements.events', item.event))}</p><span class="achievement-seal" aria-hidden="true">✦</span></article>`).join('');
   }
 
@@ -337,7 +337,6 @@
       });
     });
     document.getElementById('go-home').addEventListener('click', () => closeWelcome('top'));
-    document.getElementById('meet-me').addEventListener('click', () => closeWelcome('about'));
     document.getElementById('show-welcome').addEventListener('click', openWelcome);
     initTerminal();
     document.getElementById('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; updateSoundButton(); playClickSound(); });
