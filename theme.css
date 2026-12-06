@@ -78,3 +78,27 @@ body{background:#0b0613 radial-gradient(rgba(255,255,255,.07) 1px,transparent 1p
 .game-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}#g-msg{color:var(--pks);font-family:var(--px);font-size:.55rem;line-height:1.6}
 .g-hint{margin:10px 0 0;color:#c3d3df;font-size:.85rem}
 @media(max-width:800px){.pc-body{grid-template-columns:1fr}.term{border-right:0;border-bottom:2px dashed rgba(255,154,213,.4)}}
+
+/* welcome = retro OS desktop */
+.contact-note{margin-top:16px;color:#c3d3df;font-size:.85rem}
+.welcome{background:radial-gradient(circle at 50% 22%,#4a1236,#14050f 72%)}
+.terrain{height:48%;bottom:36px}
+.wwin{background:#fdeef4;border:3px solid #3a2b3a;box-shadow:5px 5px 0 rgba(0,0,0,.45);color:#3a2b3a;text-align:left;z-index:2}
+.w-load,.w-msg{position:absolute}.w-load{left:9%;top:9%;width:290px}.w-msg{right:7%;top:14%;width:250px}
+.w-main{position:relative;width:min(640px,92vw)}
+.wbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#bfe8d8;border-bottom:3px solid #3a2b3a;padding:7px 10px;font-family:var(--px);font-size:.6rem}.wbar i{font-style:normal;letter-spacing:.2em}
+.wbody{padding:14px}.wbody p{margin:0 0 8px}
+.hearts{position:relative;font-size:1.25rem;letter-spacing:2px;color:#d6c4ce;line-height:1;white-space:nowrap}
+.hearts .on{position:absolute;left:0;top:0;color:#ff5fae;overflow:hidden;width:78%;animation:fill 4s steps(10) infinite alternate}
+@keyframes fill{from{width:0}to{width:78%}}
+.wok{display:inline-block;margin-top:6px;border:2px solid #3a2b3a;background:#f9b9d6;padding:5px 16px;font-family:var(--px);font-size:.6rem}
+.wmain-body{display:flex;gap:18px;align-items:center}.pc{width:100px;height:100px;flex:none}
+.w-main .w-big{color:#3a2b3a;text-shadow:none;font-size:clamp(1.2rem,4.2vw,2.4rem);margin:0 0 .35em;overflow-wrap:anywhere}
+.w-title{font-weight:700}.w-ver{font-size:.85rem;margin-bottom:14px!important}
+.w-main .px-btn{background:#f9b9d6;color:#3a2b3a;border:2px solid #3a2b3a;box-shadow:3px 3px 0 #3a2b3a;font-size:.6rem}.w-main .px-btn.alt{background:#bfe8d8;color:#3a2b3a;border-color:#3a2b3a;box-shadow:3px 3px 0 #3a2b3a}
+.w-main .px-btn:hover,.w-main .px-btn:focus-visible{background:#ff7fc0;color:#2a0a3a;outline:3px solid #3a2b3a}
+.w-main .w-lang{margin:0 14px 14px;display:flex;justify-content:center;background:#f6dce8;border:2px solid #3a2b3a}
+.w-main .w-lang button{color:#3a2b3a}.w-main .w-lang button[aria-pressed=true]{background:#f9b9d6;color:#2a0a3a;box-shadow:none}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:38px;background:#bfe8d8;border-top:3px solid #3a2b3a;display:flex;align-items:center;gap:12px;padding:0 10px;z-index:3;font-family:var(--px);font-size:.55rem;color:#3a2b3a;overflow:hidden;white-space:nowrap}
+.taskbar .start{background:#f9b9d6;border:2px solid #3a2b3a;padding:5px 10px}.taskbar .clock{margin-left:auto}
+@media(max-width:900px){.w-load,.w-msg{display:none}.wmain-body{flex-direction:column;text-align:center}.pc{width:72px;height:72px}}
